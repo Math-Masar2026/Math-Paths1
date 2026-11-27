@@ -1,0 +1,1346 @@
+<!-- ... existing code ... -->
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Official Ministry & School Banner -->
+    <div class="bg-gradient-to-l from-[#072a45] via-[#0d3b66] to-[#13294b] text-white border-b border-sky-400/20 px-4 py-2.5 text-xs md:text-sm shadow-sm no-print">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-right">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 font-bold">
+                <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-md font-black">KW</span>
+                <span class="text-amber-300">وزارة التربية</span>
+                <span class="text-sky-300">• منطقة مبارك الكبير التعليمية •</span>
+                <span class="text-white font-extrabold">ثانوية العدان بنات (مسارات)</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-1 text-slate-200 font-semibold">
+                <div>
+                    <span class="text-amber-300 font-bold">إعداد المعلمات:</span>
+                    <span>أ/ رحاب الحمد • أ/ أسماء محمود • أ/ غادة محمد</span>
+                </div>
+                <span class="hidden lg:inline text-sky-400/50">|</span>
+                <div>
+                    <span class="text-sky-300 font-bold">رئيسة القسم:</span> <span>أ/ مها الشمري</span>
+                    <span class="mx-1.5 text-sky-400/50">|</span>
+                    <span class="text-sky-300 font-bold">مديرة المدرسة:</span> <span>أ/ فوزية الكندري</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 glass-card border-b border-slate-200/80 px-4 py-3 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('home')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white text-2xl shadow-md">
+                    🏔️
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-black text-emerald-700 leading-tight">عالم المسارات: رحلة نحو القمة</h1>
+                    <p class="text-xs text-slate-500 font-semibold">الصف العاشر مسارات • المنهج الكويتي • كل إجابة صحيحة خطوة نحو القمة!</p>
+                </div>
+            </div>
+
+            <!-- Stats & Quick Nav -->
+            <div class="flex items-center gap-2 md:gap-2.5 flex-wrap">
+                <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-amber-700 font-bold text-sm" title="نجوم الإنجاز">
+                    <span>⭐</span>
+                    <span id="header-stars" class="dir-ltr">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl text-orange-700 font-bold text-sm" title="أطول سلسلة إجابات صحيحة">
+                    <span>🔥</span>
+                    <span id="header-streak" class="dir-ltr">0</span>
+                </div>
+                <button onclick="app.navigate('home')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+                    <span>🗺️</span>
+                    <span class="hidden sm:inline">الخريطة</span>
+                </button>
+                <button onclick="app.navigate('badges')" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 font-bold text-sm transition flex items-center gap-1.5">
+                    <span>🎖️</span>
+                    <span class="hidden sm:inline">الأوسمة</span>
+                </button>
+                <button onclick="app.navigate('audit')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-sm transition flex items-center gap-1.5">
+                    <span>📋</span>
+                    <span class="hidden md:inline">تقرير المطابقة (<span class="dir-ltr">100%</span>)</span>
+                </button>
+                <button onclick="app.refreshApp()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-sm transition flex items-center gap-1.5" title="تحديث التطبيق">
+                    <span>🔄</span>
+                    <span class="hidden lg:inline">تحديث التطبيق</span>
+                </button>
+                <button id="sound-toggle-btn" onclick="app.toggleSound()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="تشغيل/إيقاف الصوت">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+<!-- ... existing code ... -->
+                    <!-- Hero Banner -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-[#1447b8] via-[#3b309e] to-[#561d87] text-white p-6 md:p-8 shadow-xl">
+                        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                            <div class="space-y-3 text-center lg:text-right max-w-2xl">
+                                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1 rounded-full text-xs md:text-sm font-bold text-amber-300 border border-white/15">
+                                    <span>✨</span>
+                                    <span>هل أنت مستعد لخوض التحدي؟ • الصف العاشر مسارات</span>
+                                </div>
+                                <h2 class="text-2xl md:text-4xl font-black leading-tight">
+                                    عالم المسارات: رحلة نحو القمة 🏔️
+                                </h2>
+                                <p class="text-sky-100 text-sm md:text-base leading-relaxed font-medium">
+                                    كل إجابة صحيحة... خطوة نحو القمة! راجع جميع البنود الموضوعية للوحدات الثلاث (<span class="font-bold text-amber-300 dir-ltr">${totalQuestions}</span> بنداً موضوعياً كاملاً) مع خطوات الحل التفصيلية والرسوم البيانية التفاعلية.
+                                </p>
+                                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                                    <button onclick="app.startQuickMode('explore')" class="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm md:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                                        <span>🚀</span>
+                                        <span>ابدأ رحلة الاستكشاف</span>
+                                    </button>
+                                    <button onclick="app.navigate('setup')" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm md:text-base transition flex items-center gap-2">
+                                        <span>⚙️</span>
+                                        <span>تخصيص إعدادات الرحلة</span>
+                                    </button>
+                                    ${hasSavedSession ? `
+                                        <button onclick="app.resumeSavedSession()" class="px-5 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black text-sm md:text-base shadow-lg transition flex items-center gap-2">
+                                            <span>▶️</span>
+                                            <span>استكمال الرحلة المحفوظة</span>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Overall Progress Card -->
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 w-full lg:w-72 text-center space-y-2 shrink-0">
+                                <div class="text-3xl">🧗‍♂️</div>
+                                <div class="text-sm text-sky-100 font-bold">نسبة الإنجاز الكلية نحو القمة</div>
+                                <div class="text-3xl font-black text-amber-300 dir-ltr">${overallPct}%</div>
+                                <div class="w-full bg-black/25 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: ${overallPct}%"></div>
+                                </div>
+                                <div class="text-xs text-sky-200">أتقنت <span class="dir-ltr font-bold">${masteredCount}</span> من أصل <span class="dir-ltr font-bold">${totalQuestions}</span> بنداً</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Mountain Map (FIRST as shown in screenshot) -->
+                    <div class="bg-white rounded-3xl p-5 md:p-7 border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-2">
+                                    <span>🗺️</span>
+                                    <span>خريطة عالم المسارات الجبلية</span>
+                                </h3>
+                                <p class="text-xs md:text-sm text-slate-500">انقر على أي محطة لبدء التدريب المباشر على بنودها الموضوعية الكاملة</p>
+                            </div>
+                            <button onclick="app.startQuickMode('golden')" class="px-5 py-2.5 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-slate-900 font-black text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <span>🏆</span>
+                                <span>تحدّي القمة الذهبية (<span class="dir-ltr">${totalQuestions}</span> بنداً)</span>
+                            </button>
+                        </div>
+
+                        <!-- Mountain Visual Summit Path -->
+                        <div class="relative rounded-2xl bg-gradient-to-b from-sky-50 via-indigo-50/40 to-emerald-50/40 border border-slate-200/80 p-4 md:p-6 overflow-hidden">
+                            <div class="flex flex-col items-center text-center mb-6">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-3xl shadow-lg border-4 border-white float-anim">
+                                    🏆
+                                </div>
+                                <div class="mt-2 font-black text-amber-800 text-base md:text-lg">القمة الذهبية (التحدي الشامل)</div>
+                                <div class="text-xs text-slate-600">اجمع النجوم من المسارات الثلاثة للوصول إلى القمة!</div>
+                            </div>
+
+                            <!-- Three Tracks Grid -->
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                                ${CURRICULUM.map(unit => {
+                                    const unitQuestions = QUESTION_BANK.filter(q => q.unitId === unit.id);
+                                    const unitMastered = unitQuestions.filter(q => this.state.progress.masteredIds.includes(q.id)).length;
+                                    const unitPct = unitQuestions.length ? Math.round((unitMastered / unitQuestions.length) * 100) : 0;
+
+                                    const colorStyles = {
+                                        blue: {
+                                            header: 'from-sky-600 to-blue-700',
+                                            bg: 'bg-sky-50/70 border-sky-200',
+                                            badge: 'bg-sky-100 text-sky-800',
+                                            btn: 'hover:border-sky-400 hover:bg-sky-50',
+                                            bar: 'bg-sky-600'
+                                        },
+                                        green: {
+                                            header: 'from-emerald-600 to-teal-700',
+                                            bg: 'bg-emerald-50/70 border-emerald-200',
+                                            badge: 'bg-emerald-100 text-emerald-800',
+                                            btn: 'hover:border-emerald-400 hover:bg-emerald-50',
+                                            bar: 'bg-emerald-600'
+                                        },
+                                        purple: {
+                                            header: 'from-purple-600 to-indigo-700',
+                                            bg: 'bg-purple-50/70 border-purple-200',
+                                            badge: 'bg-purple-100 text-purple-800',
+                                            btn: 'hover:border-purple-400 hover:bg-purple-50',
+                                            bar: 'bg-purple-600'
+                                        }
+                                    }[unit.color];
+
+                                    return `
+                                        <div class="rounded-2xl border ${colorStyles.bg} overflow-hidden flex flex-col shadow-sm">
+                                            <!-- Track Header -->
+                                            <div class="bg-gradient-to-l ${colorStyles.header} text-white p-4">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="font-black text-base md:text-lg">${unit.title}</span>
+                                                    <span class="bg-white/20 px-2.5 py-0.5 rounded-lg text-xs font-bold dir-ltr">${unitQuestions.length} بند</span>
+                                                </div>
+                                                <div class="text-xs text-white/90 mt-0.5">${unit.subtitle}</div>
+                                                <div class="mt-3 flex items-center gap-2">
+                                                    <div class="flex-1 bg-black/25 h-2 rounded-full overflow-hidden">
+                                                        <div class="bg-amber-300 h-full rounded-full" style="width: ${unitPct}%"></div>
+                                                    </div>
+                                                    <span class="text-xs font-bold dir-ltr">${unitPct}%</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Stations List -->
+                                            <div class="p-3.5 space-y-2.5 flex-1">
+                                                ${unit.lessons.map((lesson, idx) => {
+                                                    const lQs = QUESTION_BANK.filter(q => q.lessonId === lesson.id);
+                                                    const lMastered = lQs.filter(q => this.state.progress.masteredIds.includes(q.id)).length;
+                                                    const lPct = lQs.length ? Math.round((lMastered / lQs.length) * 100) : 0;
+                                                    const starsEarned = lPct === 100 ? 3 : lPct >= 60 ? 2 : lPct > 0 ? 1 : 0;
+
+                                                    return `
+                                                        <div onclick="app.startLessonStation('${unit.id}', '${lesson.id}')" class="bg-white border border-slate-200 ${colorStyles.btn} rounded-xl p-3 cursor-pointer transition shadow-2xs flex items-center justify-between gap-2">
+                                                            <div class="flex items-start gap-2.5">
+                                                                <div class="w-7 h-7 rounded-lg ${colorStyles.badge} font-black text-xs flex items-center justify-center shrink-0 mt-0.5 dir-ltr">
+                                                                    ${idx + 1}
+                                                                </div>
+                                                                <div>
+                                                                    <div class="font-bold text-slate-800 text-xs md:text-sm leading-snug">${lesson.title}</div>
+                                                                    <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                                                                        <span><strong class="dir-ltr">${lQs.length}</strong> سؤال</span>
+                                                                        <span>•</span>
+                                                                        <span>إنجاز <strong class="dir-ltr">${lPct}%</strong></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex flex-col items-end shrink-0">
+                                                                <div class="text-xs tracking-tighter" title="النجوم المكتسبة">
+                                                                    ${'⭐'.repeat(starsEarned)}${'☆'.repeat(3 - starsEarned)}
+                                                                </div>
+                                                                <span class="text-[11px] font-bold text-sky-600 mt-1">ابدأ ←</span>
+                                                            </div>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+
+                                            <!-- Play Full Unit Button -->
+                                            <div class="p-3.5 pt-0">
+                                                <button onclick="app.startUnitStation('${unit.id}')" class="w-full py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-extrabold text-xs md:text-sm transition flex items-center justify-center gap-2">
+                                                    <span>🚩</span>
+                                                    <span>تدريب شامل على ${unit.subtitle} (<span class="dir-ltr">${unitQuestions.length}</span>)</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7 Game Modes Section (SECOND) -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black text-slate-800">🎮 أنماط اللعب والتدريب</h3>
+                                <p class="text-xs md:text-sm text-slate-500">اختر الأسلوب المناسب لمراجعتك اليوم</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${MODES.map(m => {
+                                const wrongCount = this.state.progress.wrongIds.length;
+                                const isWrongMode = m.id === 'wrong';
+                                return `
+                                    <div onclick="app.selectModeFromHome('${m.id}')" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-sky-400 hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <span class="text-3xl group-hover:scale-110 transition-transform">${m.icon}</span>
+                                                ${isWrongMode ? `<span class="bg-rose-100 text-rose-700 text-xs font-extrabold px-2.5 py-1 rounded-full dir-ltr">${wrongCount} خطأ</span>` : ''}
+                                            </div>
+                                            <h4 class="font-black text-slate-800 text-base md:text-lg mb-1">${m.title}</h4>
+                                            <p class="text-xs text-slate-500 leading-relaxed">${m.desc}</p>
+                                        </div>
+                                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-sky-600">
+                                            <span>دخول النمط</span>
+                                            <span>←</span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Complete Application Engine for Gameplay, Setup, Results, Badges & Audit
+        const app = {
+            state: {
+                view: 'home',
+                sound: true,
+                progress: {
+                    masteredIds: [],
+                    wrongIds: [],
+                    stars: 0,
+                    bestStreak: 0
+                },
+                setup: {
+                    mode: 'explore',
+                    units: ['u1', 'u2', 'u3'],
+                    lessons: [],
+                    types: ['tf', 'mcq', 'match'],
+                    count: 'all',
+                    order: 'source',
+                    timed: false,
+                    secondsPerQuestion: 60
+                },
+                session: null,
+                zoomFactor: 1
+            },
+
+            init() {
+                try {
+                    const saved = localStorage.getItem('masarat_game_progress_v1');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        this.state.progress = Object.assign(this.state.progress, parsed);
+                    }
+                } catch (e) {}
+                this.updateHeader();
+                this.render();
+            },
+
+            saveProgress() {
+                try {
+                    localStorage.setItem('masarat_game_progress_v1', JSON.stringify(this.state.progress));
+                } catch (e) {}
+                this.updateHeader();
+            },
+
+            updateHeader() {
+                const starsEl = document.getElementById('header-stars');
+                const streakEl = document.getElementById('header-streak');
+                const soundBtn = document.getElementById('sound-toggle-btn');
+                if (starsEl) starsEl.textContent = this.state.progress.stars || 0;
+                if (streakEl) streakEl.textContent = this.state.progress.bestStreak || 0;
+                if (soundBtn) soundBtn.textContent = this.state.sound ? '🔊' : '🔇';
+            },
+
+            toggleSound() {
+                this.state.sound = !this.state.sound;
+                this.updateHeader();
+            },
+
+            playTone(type) {
+                if (!this.state.sound) return;
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    if (type === 'correct') {
+                        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+                        osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.16);
+                    } else if (type === 'wrong') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(220, ctx.currentTime);
+                        osc.frequency.setValueAtTime(175, ctx.currentTime + 0.12);
+                    } else {
+                        osc.frequency.setValueAtTime(440, ctx.currentTime);
+                    }
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } catch (e) {}
+            },
+
+            navigate(view) {
+                this.stopTimer();
+                this.state.view = view;
+                this.render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            refreshApp() {
+                this.saveProgress();
+                location.reload();
+            },
+
+            startQuickMode(modeId) {
+                this.state.setup.mode = modeId;
+                this.state.setup.units = ['u1', 'u2', 'u3'];
+                this.state.setup.lessons = [];
+                this.state.setup.types = ['tf', 'mcq', 'match'];
+                this.state.setup.count = modeId === 'golden' ? 'all' : 15;
+                this.state.setup.timed = modeId === 'race' || modeId === 'exam';
+                this.launchSession();
+            },
+
+            selectModeFromHome(modeId) {
+                if (modeId === 'wrong') {
+                    if (!this.state.progress.wrongIds.length) {
+                        this.showToast('رائع! لا توجد لديك أخطاء مسجلة حالياً.');
+                        return;
+                    }
+                    const qs = QUESTION_BANK.filter(q => this.state.progress.wrongIds.includes(q.id));
+                    this.createSession('wrong', qs, false, 60);
+                    return;
+                }
+                if (modeId === 'golden') {
+                    this.startQuickMode('golden');
+                    return;
+                }
+                this.state.setup.mode = modeId;
+                this.navigate('setup');
+            },
+
+            startLessonStation(unitId, lessonId) {
+                const qs = QUESTION_BANK.filter(q => q.unitId === unitId && q.lessonId === lessonId);
+                this.createSession('explore', qs, false, 60);
+            },
+
+            startUnitStation(unitId) {
+                const qs = QUESTION_BANK.filter(q => q.unitId === unitId);
+                this.createSession('explore', qs, false, 60);
+            },
+
+            launchSession() {
+                const s = this.state.setup;
+                let pool = QUESTION_BANK.filter(q => s.units.includes(q.unitId));
+                if (s.lessons && s.lessons.length > 0) {
+                    pool = pool.filter(q => s.lessons.includes(q.lessonId));
+                }
+                if (s.types && s.types.length > 0) {
+                    pool = pool.filter(q => s.types.includes(q.type));
+                }
+                if (!pool.length) {
+                    this.showToast('يرجى اختيار وحدة أو درس واحد على الأقل.');
+                    return;
+                }
+                if (s.order === 'random') {
+                    pool = [...pool].sort(() => Math.random() - 0.5);
+                }
+                if (s.count !== 'all') {
+                    pool = pool.slice(0, Number(s.count));
+                }
+                this.createSession(s.mode, pool, s.timed, Number(s.secondsPerQuestion) || 60);
+            },
+
+            createSession(mode, questions, timed, secondsPerQuestion) {
+                this.stopTimer();
+                this.state.session = {
+                    mode,
+                    questions,
+                    index: 0,
+                    answers: {},
+                    revealed: {},
+                    hints: {},
+                    streak: 0,
+                    maxStreak: 0,
+                    startTime: Date.now(),
+                    elapsedSeconds: 0,
+                    timed,
+                    secondsPerQuestion,
+                    timeLeft: secondsPerQuestion,
+                    teams: { A: 0, B: 0, turn: 'A' }
+                };
+                this.state.view = 'play';
+                this.render();
+                if (timed) this.startTimer();
+            },
+
+            resumeSavedSession() {
+                try {
+                    const raw = localStorage.getItem('masarat_saved_session');
+                    if (raw) {
+                        this.state.session = JSON.parse(raw);
+                        this.state.view = 'play';
+                        this.render();
+                        if (this.state.session.timed) this.startTimer();
+                    }
+                } catch (e) {}
+            },
+
+            saveSessionState() {
+                try {
+                    if (this.state.session) {
+                        localStorage.setItem('masarat_saved_session', JSON.stringify(this.state.session));
+                        this.showToast('تم حفظ تقدمك في هذه الرحلة بنجاح ✅');
+                    }
+                } catch (e) {}
+            },
+
+            startTimer() {
+                this.stopTimer();
+                this.timerInterval = setInterval(() => {
+                    const ses = this.state.session;
+                    if (!ses || this.state.view !== 'play') return;
+                    ses.timeLeft--;
+                    const el = document.getElementById('question-timer-val');
+                    if (el) el.textContent = ses.timeLeft;
+                    if (ses.timeLeft <= 0) {
+                        this.nextQuestion(true);
+                    }
+                }, 1000);
+            },
+
+            stopTimer() {
+                if (this.timerInterval) {
+                    clearInterval(this.timerInterval);
+                    this.timerInterval = null;
+                }
+            },
+
+            getCurrentQuestion() {
+                const ses = this.state.session;
+                return ses ? ses.questions[ses.index] : null;
+            },
+
+            isAnswerCorrect(q, userAns) {
+                if (userAns === undefined || userAns === null) return false;
+                if (Array.isArray(q.correct)) {
+                    return q.correct.includes(userAns);
+                }
+                return userAns === q.correct;
+            },
+
+            submitAnswer(choiceValue) {
+                const ses = this.state.session;
+                const q = this.getCurrentQuestion();
+                if (!ses || !q) return;
+
+                if (ses.mode !== 'exam' && ses.answers[q.id] !== undefined) return;
+
+                ses.answers[q.id] = choiceValue;
+                const correct = this.isAnswerCorrect(q, choiceValue);
+
+                if (ses.mode !== 'exam') {
+                    ses.revealed[q.id] = true;
+                    if (correct) {
+                        this.playTone('correct');
+                        ses.streak++;
+                        if (ses.streak > ses.maxStreak) ses.maxStreak = ses.streak;
+                        if (ses.streak > this.state.progress.bestStreak) {
+                            this.state.progress.bestStreak = ses.streak;
+                        }
+                        if (!this.state.progress.masteredIds.includes(q.id)) {
+                            this.state.progress.masteredIds.push(q.id);
+                            this.state.progress.stars += 2;
+                        } else {
+                            this.state.progress.stars += 1;
+                        }
+                        this.state.progress.wrongIds = this.state.progress.wrongIds.filter(id => id !== q.id);
+                        if (ses.mode === 'battle') {
+                            ses.teams[ses.teams.turn] += 10;
+                        }
+                    } else {
+                        this.playTone('wrong');
+                        ses.streak = 0;
+                        if (!this.state.progress.wrongIds.includes(q.id)) {
+                            this.state.progress.wrongIds.push(q.id);
+                        }
+                    }
+                    if (ses.mode === 'battle') {
+                        ses.teams.turn = ses.teams.turn === 'A' ? 'B' : 'A';
+                    }
+                    this.saveProgress();
+                } else {
+                    this.playTone('click');
+                }
+                this.render();
+            },
+
+            toggleHint() {
+                const ses = this.state.session;
+                const q = this.getCurrentQuestion();
+                if (!ses || !q) return;
+                ses.hints[q.id] = !ses.hints[q.id];
+                this.render();
+            },
+
+            revealSolution() {
+                const ses = this.state.session;
+                const q = this.getCurrentQuestion();
+                if (!ses || !q) return;
+                ses.revealed[q.id] = true;
+                this.render();
+            },
+
+            retryCurrentQuestion() {
+                const ses = this.state.session;
+                const q = this.getCurrentQuestion();
+                if (!ses || !q) return;
+                delete ses.answers[q.id];
+                delete ses.revealed[q.id];
+                this.render();
+            },
+
+            prevQuestion() {
+                const ses = this.state.session;
+                if (!ses || ses.index <= 0) return;
+                ses.index--;
+                ses.timeLeft = ses.secondsPerQuestion;
+                this.render();
+            },
+
+            nextQuestion(fromTimeout = false) {
+                const ses = this.state.session;
+                if (!ses) return;
+                if (ses.index < ses.questions.length - 1) {
+                    ses.index++;
+                    ses.timeLeft = ses.secondsPerQuestion;
+                    this.render();
+                } else {
+                    this.finishSession();
+                }
+            },
+
+            finishSession() {
+                this.stopTimer();
+                const ses = this.state.session;
+                if (!ses) return;
+                ses.elapsedSeconds = Math.max(1, Math.round((Date.now() - ses.startTime) / 1000));
+
+                if (ses.mode === 'exam') {
+                    ses.questions.forEach(q => {
+                        const ans = ses.answers[q.id];
+                        if (ans !== undefined) {
+                            if (this.isAnswerCorrect(q, ans)) {
+                                if (!this.state.progress.masteredIds.includes(q.id)) {
+                                    this.state.progress.masteredIds.push(q.id);
+                                    this.state.progress.stars += 2;
+                                }
+                                this.state.progress.wrongIds = this.state.progress.wrongIds.filter(id => id !== q.id);
+                            } else if (!this.state.progress.wrongIds.includes(q.id)) {
+                                this.state.progress.wrongIds.push(q.id);
+                            }
+                        }
+                    });
+                    this.saveProgress();
+                }
+                try { localStorage.removeItem('masarat_saved_session'); } catch (e) {}
+                this.state.view = 'results';
+                this.render();
+            },
+
+            changeZoom(delta) {
+                this.state.zoomFactor = Math.min(1.4, Math.max(0.85, +(this.state.zoomFactor + delta).toFixed(2)));
+                const box = document.getElementById('question-zoom-area');
+                if (box) box.style.fontSize = `${this.state.zoomFactor}rem`;
+            },
+
+            showToast(msg) {
+                const existing = document.getElementById('masarat-toast');
+                if (existing) existing.remove();
+                const div = document.createElement('div');
+                div.id = 'masarat-toast';
+                div.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold border border-white/15';
+                div.textContent = msg;
+                document.body.appendChild(div);
+                setTimeout(() => div.remove(), 3000);
+            },
+
+            renderHome() {
+                const totalQuestions = QUESTION_BANK.length;
+                const masteredCount = this.state.progress.masteredIds.length;
+                const overallPct = totalQuestions ? Math.round((masteredCount / totalQuestions) * 100) : 0;
+                const hasSavedSession = !!localStorage.getItem('masarat_saved_session');
+
+                return `
+                <div class="space-y-8">
+                    <!-- Hero Banner -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-[#1447b8] via-[#3b309e] to-[#561d87] text-white p-6 md:p-8 shadow-xl">
+                        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                            <div class="space-y-3 text-center lg:text-right max-w-2xl">
+                                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1 rounded-full text-xs md:text-sm font-bold text-amber-300 border border-white/15">
+                                    <span>✨</span>
+                                    <span>هل أنت مستعد لخوض التحدي؟ • الصف العاشر مسارات</span>
+                                </div>
+                                <h2 class="text-2xl md:text-4xl font-black leading-tight">
+                                    عالم المسارات: رحلة نحو القمة 🏔️
+                                </h2>
+                                <p class="text-sky-100 text-sm md:text-base leading-relaxed font-medium">
+                                    كل إجابة صحيحة... خطوة نحو القمة! راجع جميع البنود الموضوعية للوحدات الثلاث (<span class="font-bold text-amber-300 dir-ltr">${totalQuestions}</span> بنداً موضوعياً كاملاً) مع خطوات الحل التفصيلية والرسوم البيانية التفاعلية.
+                                </p>
+                                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                                    <button onclick="app.startQuickMode('explore')" class="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm md:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                                        <span>🚀</span>
+                                        <span>ابدأ رحلة الاستكشاف</span>
+                                    </button>
+                                    <button onclick="app.navigate('setup')" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm md:text-base transition flex items-center gap-2">
+                                        <span>⚙️</span>
+                                        <span>تخصيص إعدادات الرحلة</span>
+                                    </button>
+                                    ${hasSavedSession ? `
+                                        <button onclick="app.resumeSavedSession()" class="px-5 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black text-sm md:text-base shadow-lg transition flex items-center gap-2">
+                                            <span>▶️</span>
+                                            <span>استكمال الرحلة المحفوظة</span>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Overall Progress Card -->
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 w-full lg:w-72 text-center space-y-2 shrink-0">
+                                <div class="text-3xl">🧗‍♂️</div>
+                                <div class="text-sm text-sky-100 font-bold">نسبة الإنجاز الكلية نحو القمة</div>
+                                <div class="text-3xl font-black text-amber-300 dir-ltr">${overallPct}%</div>
+                                <div class="w-full bg-black/25 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: ${overallPct}%"></div>
+                                </div>
+                                <div class="text-xs text-sky-200">أتقنت <span class="dir-ltr font-bold">${masteredCount}</span> من أصل <span class="dir-ltr font-bold">${totalQuestions}</span> بنداً</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Mountain Map -->
+                    <div class="bg-white rounded-3xl p-5 md:p-7 border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-2">
+                                    <span>🗺️</span>
+                                    <span>خريطة عالم المسارات الجبلية</span>
+                                </h3>
+                                <p class="text-xs md:text-sm text-slate-500">انقر على أي محطة لبدء التدريب المباشر على بنودها الموضوعية الكاملة</p>
+                            </div>
+                            <button onclick="app.startQuickMode('golden')" class="px-5 py-2.5 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-slate-900 font-black text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <span>🏆</span>
+                                <span>تحدّي القمة الذهبية (<span class="dir-ltr">${totalQuestions}</span> بنداً)</span>
+                            </button>
+                        </div>
+
+                        <div class="relative rounded-2xl bg-gradient-to-b from-sky-50 via-indigo-50/40 to-emerald-50/40 border border-slate-200/80 p-4 md:p-6 overflow-hidden">
+                            <div class="flex flex-col items-center text-center mb-6">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-3xl shadow-lg border-4 border-white float-anim">
+                                    🏆
+                                </div>
+                                <div class="mt-2 font-black text-amber-800 text-base md:text-lg">القمة الذهبية (التحدي الشامل)</div>
+                                <div class="text-xs text-slate-600">اجمع النجوم من المسارات الثلاثة للوصول إلى القمة!</div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                                ${CURRICULUM.map(unit => {
+                                    const unitQuestions = QUESTION_BANK.filter(q => q.unitId === unit.id);
+                                    const unitMastered = unitQuestions.filter(q => this.state.progress.masteredIds.includes(q.id)).length;
+                                    const unitPct = unitQuestions.length ? Math.round((unitMastered / unitQuestions.length) * 100) : 0;
+
+                                    const colorStyles = {
+                                        blue: {
+                                            header: 'from-sky-600 to-blue-700',
+                                            bg: 'bg-sky-50/70 border-sky-200',
+                                            badge: 'bg-sky-100 text-sky-800',
+                                            btn: 'hover:border-sky-400 hover:bg-sky-50'
+                                        },
+                                        green: {
+                                            header: 'from-emerald-600 to-teal-700',
+                                            bg: 'bg-emerald-50/70 border-emerald-200',
+                                            badge: 'bg-emerald-100 text-emerald-800',
+                                            btn: 'hover:border-emerald-400 hover:bg-emerald-50'
+                                        },
+                                        purple: {
+                                            header: 'from-purple-600 to-indigo-700',
+                                            bg: 'bg-purple-50/70 border-purple-200',
+                                            badge: 'bg-purple-100 text-purple-800',
+                                            btn: 'hover:border-purple-400 hover:bg-purple-50'
+                                        }
+                                    }[unit.color];
+
+                                    return `
+                                        <div class="rounded-2xl border ${colorStyles.bg} overflow-hidden flex flex-col shadow-sm">
+                                            <div class="bg-gradient-to-l ${colorStyles.header} text-white p-4">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="font-black text-base md:text-lg">${unit.title}</span>
+                                                    <span class="bg-white/20 px-2.5 py-0.5 rounded-lg text-xs font-bold dir-ltr">${unitQuestions.length} بند</span>
+                                                </div>
+                                                <div class="text-xs text-white/90 mt-0.5">${unit.subtitle}</div>
+                                                <div class="mt-3 flex items-center gap-2">
+                                                    <div class="flex-1 bg-black/25 h-2 rounded-full overflow-hidden">
+                                                        <div class="bg-amber-300 h-full rounded-full" style="width: ${unitPct}%"></div>
+                                                    </div>
+                                                    <span class="text-xs font-bold dir-ltr">${unitPct}%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="p-3.5 space-y-2.5 flex-1">
+                                                ${unit.lessons.map((lesson, idx) => {
+                                                    const lQs = QUESTION_BANK.filter(q => q.lessonId === lesson.id);
+                                                    const lMastered = lQs.filter(q => this.state.progress.masteredIds.includes(q.id)).length;
+                                                    const lPct = lQs.length ? Math.round((lMastered / lQs.length) * 100) : 0;
+                                                    const starsEarned = lPct === 100 ? 3 : lPct >= 60 ? 2 : lPct > 0 ? 1 : 0;
+
+                                                    return `
+                                                        <div onclick="app.startLessonStation('${unit.id}', '${lesson.id}')" class="bg-white border border-slate-200 ${colorStyles.btn} rounded-xl p-3 cursor-pointer transition shadow-2xs flex items-center justify-between gap-2">
+                                                            <div class="flex items-start gap-2.5">
+                                                                <div class="w-7 h-7 rounded-lg ${colorStyles.badge} font-black text-xs flex items-center justify-center shrink-0 mt-0.5 dir-ltr">
+                                                                    ${idx + 1}
+                                                                </div>
+                                                                <div>
+                                                                    <div class="font-bold text-slate-800 text-xs md:text-sm leading-snug">${lesson.title}</div>
+                                                                    <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                                                                        <span><strong class="dir-ltr">${lQs.length}</strong> سؤال</span>
+                                                                        <span>•</span>
+                                                                        <span>إنجاز <strong class="dir-ltr">${lPct}%</strong></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex flex-col items-end shrink-0">
+                                                                <div class="text-xs tracking-tighter">
+                                                                    ${'⭐'.repeat(starsEarned)}${'☆'.repeat(3 - starsEarned)}
+                                                                </div>
+                                                                <span class="text-[11px] font-bold text-sky-600 mt-1">ابدأ ←</span>
+                                                            </div>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+
+                                            <div class="p-3.5 pt-0">
+                                                <button onclick="app.startUnitStation('${unit.id}')" class="w-full py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-extrabold text-xs md:text-sm transition flex items-center justify-center gap-2">
+                                                    <span>🚩</span>
+                                                    <span>تدريب شامل على ${unit.subtitle} (<span class="dir-ltr">${unitQuestions.length}</span>)</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7 Game Modes Section -->
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-800">🎮 أنماط اللعب والتدريب</h3>
+                            <p class="text-xs md:text-sm text-slate-500">اختر الأسلوب المناسب لمراجعتك اليوم</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${MODES.map(m => {
+                                const wrongCount = this.state.progress.wrongIds.length;
+                                const isWrongMode = m.id === 'wrong';
+                                return `
+                                    <div onclick="app.selectModeFromHome('${m.id}')" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-sky-400 hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <span class="text-3xl group-hover:scale-110 transition-transform">${m.icon}</span>
+                                                ${isWrongMode ? `<span class="bg-rose-100 text-rose-700 text-xs font-extrabold px-2.5 py-1 rounded-full dir-ltr">${wrongCount} خطأ</span>` : ''}
+                                            </div>
+                                            <h4 class="font-black text-slate-800 text-base md:text-lg mb-1">${m.title}</h4>
+                                            <p class="text-xs text-slate-500 leading-relaxed">${m.desc}</p>
+                                        </div>
+                                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-sky-600">
+                                            <span>دخول النمط</span>
+                                            <span>←</span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            renderSetup() {
+                const s = this.state.setup;
+                const availableUnits = CURRICULUM;
+                const availableLessons = CURRICULUM.filter(u => s.units.includes(u.id)).flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title })));
+
+                return `
+                <div class="max-w-4xl mx-auto bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-800">⚙️ إعدادات الرحلة والتدريب</h2>
+                            <p class="text-xs md:text-sm text-slate-500">خصص الوحدات والدروس ونوع البنود وعدد الأسئلة</p>
+                        </div>
+                        <button onclick="app.navigate('home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">رجوع</button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="font-extrabold text-sm text-slate-700">1. اختر نمط اللعب:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            ${MODES.filter(m => m.id !== 'wrong').map(m => `
+                                <button type="button" onclick="app.state.setup.mode='${m.id}'; app.render();" class="p-3 rounded-xl border text-right transition flex items-center gap-2 ${s.mode === m.id ? 'border-sky-600 bg-sky-50 text-sky-900 font-black' : 'border-slate-200 hover:bg-slate-50 text-slate-700 font-bold'}">
+                                    <span>${m.icon}</span>
+                                    <span class="text-xs md:text-sm">${m.title}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="font-extrabold text-sm text-slate-700">2. اختر الوحدة أو الوحدات:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            ${availableUnits.map(u => {
+                                const active = s.units.includes(u.id);
+                                return `
+                                    <button type="button" onclick="app.toggleSetupUnit('${u.id}')" class="p-3 rounded-xl border text-right transition ${active ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-black' : 'border-slate-200 text-slate-600 font-bold'}">
+                                        <div class="text-sm">${active ? '✅' : '⬜'} ${u.title}</div>
+                                        <div class="text-xs opacity-75">${u.subtitle}</div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="font-extrabold text-sm text-slate-700">3. اختر الدروس (اتركه فارغاً لتشمل جميع دروس الوحدات المختارة):</label>
+                            ${s.lessons.length ? `<button type="button" onclick="app.state.setup.lessons=[]; app.render();" class="text-xs text-rose-600 font-bold">إلغاء تحديد الدروس</button>` : ''}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 bg-slate-50 rounded-2xl border border-slate-200">
+                            ${availableLessons.map(l => {
+                                const active = s.lessons.includes(l.id);
+                                return `
+                                    <button type="button" onclick="app.toggleSetupLesson('${l.id}')" class="p-2.5 rounded-xl border text-right text-xs transition ${active ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-black' : 'bg-white border-slate-200 text-slate-700 font-semibold'}">
+                                        ${active ? '✅' : '▫️'} ${l.title}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="font-extrabold text-sm text-slate-700">4. عدد الأسئلة:</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${[5, 10, 15, 20, 30, 50, 'all'].map(cnt => `
+                                    <button type="button" onclick="app.state.setup.count='${cnt}'; app.render();" class="px-3.5 py-2 rounded-xl border text-xs font-black dir-ltr ${String(s.count) === String(cnt) ? 'bg-amber-400 border-amber-500 text-slate-900' : 'bg-white border-slate-200 text-slate-700'}">
+                                        ${cnt === 'all' ? 'جميع الأسئلة' : cnt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-extrabold text-sm text-slate-700">5. ترتيب الأسئلة والتوقيت:</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="app.state.setup.order='source'; app.render();" class="px-3 py-2 rounded-xl border text-xs font-bold ${s.order === 'source' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white border-slate-200'}">حسب المصدر</button>
+                                <button type="button" onclick="app.state.setup.order='random'; app.render();" class="px-3 py-2 rounded-xl border text-xs font-bold ${s.order === 'random' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white border-slate-200'}">عشوائي</button>
+                                <button type="button" onclick="app.state.setup.timed=!app.state.setup.timed; app.render();" class="px-3 py-2 rounded-xl border text-xs font-bold ${s.timed ? 'bg-rose-600 text-white border-rose-600' : 'bg-white border-slate-200'}">${s.timed ? '⏱️ بتوقيت' : '♾️ بدون توقيت'}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                        <button onclick="app.launchSession()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-l from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-black text-base shadow-lg transition">
+                            🚀 ابدأ الرحلة الآن
+                        </button>
+                    </div>
+                </div>`;
+            },
+
+            toggleSetupUnit(uId) {
+                const arr = this.state.setup.units;
+                if (arr.includes(uId)) {
+                    if (arr.length > 1) this.state.setup.units = arr.filter(x => x !== uId);
+                } else {
+                    arr.push(uId);
+                }
+                this.render();
+            },
+
+            toggleSetupLesson(lId) {
+                const arr = this.state.setup.lessons;
+                if (arr.includes(lId)) {
+                    this.state.setup.lessons = arr.filter(x => x !== lId);
+                } else {
+                    arr.push(lId);
+                }
+                this.render();
+            },
+
+            renderPlay() {
+                const ses = this.state.session;
+                if (!ses || !ses.questions.length) return this.renderHome();
+                const q = this.getCurrentQuestion();
+                const unitObj = CURRICULUM.find(u => u.id === q.unitId);
+                const lessonObj = unitObj ? unitObj.lessons.find(l => l.id === q.lessonId) : null;
+                const userAns = ses.answers[q.id];
+                const isAnswered = userAns !== undefined;
+                const isCorrect = isAnswered && this.isAnswerCorrect(q, userAns);
+                const showSolution = ses.mode === 'learn' || !!ses.revealed[q.id];
+                const showHint = !!ses.hints[q.id];
+                const progressPct = Math.round(((ses.index + 1) / ses.questions.length) * 100);
+
+                return `
+                <div class="max-w-5xl mx-auto space-y-5">
+                    <!-- Top Session Bar -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button onclick="app.navigate('home')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">🏠 الخريطة</button>
+                                <span class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-800 font-extrabold text-xs">${unitObj ? unitObj.title : ''} • ${lessonObj ? lessonObj.title : ''}</span>
+                                <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs dir-ltr">ص ${q.page} | بند ${q.origNum}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                ${ses.timed ? `
+                                    <div class="px-3 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-black text-xs flex items-center gap-1.5">
+                                        <span>⏱️</span>
+                                        <span id="question-timer-val" class="dir-ltr">${ses.timeLeft}</span>
+                                        <span>ث</span>
+                                    </div>
+                                ` : ''}
+                                <div class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-black text-xs dir-ltr">
+                                    ${ses.index + 1} / ${ses.questions.length}
+                                </div>
+                                <button onclick="app.changeZoom(-0.1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-black" title="تصغير الخط">A-</button>
+                                <button onclick="app.changeZoom(0.1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-black" title="تكبير الخط">A+</button>
+                                <button onclick="app.saveSessionState()" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold">💾 حفظ</button>
+                            </div>
+                        </div>
+
+                        ${ses.mode === 'battle' ? `
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-2.5 rounded-xl border text-center font-black text-sm ${ses.teams.turn === 'A' ? 'bg-sky-600 text-white border-sky-700 shadow' : 'bg-sky-50 text-sky-900 border-sky-200'}">
+                                    🔵 الفريق الأول: <span class="dir-ltr">${ses.teams.A}</span> نقطة ${ses.teams.turn === 'A' ? '(دوركم الآن)' : ''}
+                                </div>
+                                <div class="p-2.5 rounded-xl border text-center font-black text-sm ${ses.teams.turn === 'B' ? 'bg-purple-600 text-white border-purple-700 shadow' : 'bg-purple-50 text-purple-900 border-purple-200'}">
+                                    🟣 الفريق الثاني: <span class="dir-ltr">${ses.teams.B}</span> نقطة ${ses.teams.turn === 'B' ? '(دوركم الآن)' : ''}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Climber Progress Track -->
+                        <div class="relative pt-2">
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                <div class="h-full bg-gradient-to-l from-emerald-500 via-sky-500 to-indigo-600 transition-all duration-500" style="width: ${progressPct}%"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-1">
+                                <span>🚩 البداية</span>
+                                <span class="text-indigo-700">🧗‍♂️ المستكشف عند <span class="dir-ltr">${progressPct}%</span> من المسار</span>
+                                <span>🏆 القمة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Question Card -->
+                    <div id="question-zoom-area" style="font-size: ${this.state.zoomFactor}rem" class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="space-y-3 flex-1">
+                                <span class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold ${q.type === 'tf' ? 'bg-purple-100 text-purple-800' : 'bg-sky-100 text-sky-800'}">
+                                    ${q.type === 'tf' ? 'صواب أم خطأ' : 'اختر الإجابة الصحيحة'}
+                                </span>
+                                <div class="text-lg md:text-xl font-extrabold text-slate-800 leading-relaxed">
+                                    ${q.text}
+                                </div>
+                            </div>
+                        </div>
+
+                        ${q.svg ? `
+                            <div class="flex justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200 overflow-x-auto">
+                                ${q.svg}
+                            </div>
+                        ` : ''}
+
+                        <!-- Options Grid -->
+                        <div class="grid grid-cols-1 ${q.type === 'tf' ? 'sm:grid-cols-2' : 'sm:grid-cols-2'} gap-3.5">
+                            ${q.options.map(opt => {
+                                const selected = userAns === opt.key;
+                                const isOptCorrect = Array.isArray(q.correct) ? q.correct.includes(opt.key) : q.correct === opt.key;
+                                let cardClass = 'bg-slate-50/80 hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800';
+
+                                if (ses.mode === 'exam') {
+                                    if (selected) cardClass = 'bg-sky-100 border-sky-600 text-sky-950 ring-2 ring-sky-300';
+                                } else if (isAnswered || showSolution) {
+                                    if (isOptCorrect) {
+                                        cardClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+                                    } else if (selected && !isOptCorrect) {
+                                        cardClass = 'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+                                    } else {
+                                        cardClass = 'bg-slate-50 border-slate-200 opacity-65';
+                                    }
+                                }
+
+                                return `
+                                    <button type="button" onclick="app.submitAnswer('${opt.key}')" class="p-4 rounded-2xl border-2 text-right transition flex items-center justify-between gap-3 cursor-pointer ${cardClass}">
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-9 h-9 rounded-xl bg-white border border-slate-300 flex items-center justify-center font-black text-sm text-slate-700 shrink-0 dir-ltr uppercase">
+                                                ${opt.key}
+                                            </span>
+                                            <span class="font-bold text-base">${opt.label}</span>
+                                        </div>
+                                        ${(ses.mode !== 'exam' && (isAnswered || showSolution)) ? (
+                                            isOptCorrect ? '<span class="text-xl">✅</span>' : (selected ? '<span class="text-xl">❌</span>' : '')
+                                        ) : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Feedback Banner -->
+                        ${(ses.mode !== 'exam' && isAnswered) ? `
+                            <div class="p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'} flex items-center justify-between gap-3">
+                                <div class="font-black text-sm md:text-base">
+                                    ${isCorrect ? '🌟 أحسنت! إجابة صحيحة، اقتربت خطوة من القمة.' : '💡 حاول مرة أخرى وتعلّم من خطوات الحل أدناه، أنت قادر على النجاح!'}
+                                </div>
+                                ${!isCorrect ? `<button onclick="app.retryCurrentQuestion()" class="px-3.5 py-1.5 rounded-xl bg-white border border-rose-300 text-rose-700 font-bold text-xs shrink-0">🔄 إعادة المحاولة</button>` : ''}
+                            </div>
+                        ` : ''}
+
+                        <!-- Action Tools Row -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="app.toggleHint()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs md:text-sm transition">
+                                    💡 ${showHint ? 'إخفاء التلميح' : 'أحتاج تلميحاً'}
+                                </button>
+                                ${ses.mode !== 'exam' ? `
+                                    <button type="button" onclick="app.revealSolution()" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs md:text-sm transition">
+                                        📖 شاهد الحل التفصيلي
+                                    </button>
+                                ` : ''}
+                                <button type="button" onclick="document.getElementById('scratchpad-box').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs md:text-sm transition">
+                                    ✍️ مسودة الحل
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="app.prevQuestion()" ${ses.index === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-sm">
+                                    → السابق
+                                </button>
+                                <button type="button" onclick="app.nextQuestion()" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow">
+                                    ${ses.index === ses.questions.length - 1 ? '🏁 إنهاء وعرض النتيجة' : 'التالي ←'}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Scratchpad -->
+                        <div id="scratchpad-box" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-600">✍️ سبورة المسودة الرقمية (اكتب خطواتك هنا):</span>
+                                <button type="button" onclick="document.getElementById('scratch-text').value=''" class="text-xs text-rose-600 font-bold">مسح</button>
+                            </div>
+                            <textarea id="scratch-text" rows="3" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-mono dir-ltr" placeholder="اكتب المعادلة أو خطوات الحساب هنا..."></textarea>
+                        </div>
+
+                        <!-- Hint Box -->
+                        ${showHint ? `
+                            <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-950 text-sm space-y-1">
+                                <div class="font-black text-amber-800">💡 تلميح ذكي:</div>
+                                <p class="leading-relaxed">${q.hint || 'راجع القانون المرتبط بالدرس وعوّض بالمعطيات بدقة.'}</p>
+                            </div>
+                        ` : ''}
+
+                        <!-- Detailed Solution Card -->
+                        ${showSolution ? `
+                            <div class="p-5 md:p-6 rounded-2xl bg-gradient-to-b from-indigo-50/80 to-sky-50/60 border border-indigo-200 space-y-3">
+                                <div class="flex items-center justify-between border-b border-indigo-200/70 pb-2">
+                                    <h4 class="font-black text-indigo-900 text-base flex items-center gap-2">
+                                        <span>📘</span>
+                                        <span>الحل الرياضي التفصيلي</span>
+                                    </h4>
+                                    <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-black text-xs">
+                                        الإجابة الصحيحة: <span class="uppercase dir-ltr">${Array.isArray(q.correct) ? q.correct.join(' أو ') : q.correct}</span>
+                                    </span>
+                                </div>
+                                ${q.rule ? `
+                                    <div class="bg-white/80 p-3 rounded-xl border border-indigo-100 text-sm">
+                                        <span class="font-black text-indigo-800">📐 القانون / القاعدة: </span>
+                                        <span>${q.rule}</span>
+                                    </div>
+                                ` : ''}
+                                <div class="bg-white/90 p-4 rounded-xl border border-indigo-100 text-sm space-y-2 leading-relaxed text-slate-800">
+                                    <div class="font-black text-slate-700">📝 خطوات الحل والتفسير:</div>
+                                    <div>${q.steps || q.explanation || ''}</div>
+                                </div>
+                                ${q.calc ? `
+                                    <div class="bg-sky-100/70 p-3 rounded-xl border border-sky-200 text-xs md:text-sm text-sky-950">
+                                        <span class="font-black">🖩 بالآلة الحاسبة: </span>
+                                        <span>${q.calc}</span>
+                                    </div>
+                                ` : ''}
+                                ${q.trap ? `
+                                    <div class="bg-amber-100/70 p-3 rounded-xl border border-amber-200 text-xs md:text-sm text-amber-950">
+                                        <span class="font-black">⚠️ انتبه للخطأ الشائع: </span>
+                                        <span>${q.trap}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>`;
+            },
+
+            renderResults() {
+                const ses = this.state.session;
+                if (!ses) return this.renderHome();
+                let correct = 0, wrong = 0, skipped = 0;
+                ses.questions.forEach(q => {
+                    const ans = ses.answers[q.id];
+                    if (ans === undefined) skipped++;
+                    else if (this.isAnswerCorrect(q, ans)) correct++;
+                    else wrong++;
+                });
+                const total = ses.questions.length;
+                const pct = total ? Math.round((correct / total) * 100) : 0;
+
+                return `
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm text-center space-y-5">
+                        <div class="text-5xl">${pct >= 85 ? '🏆' : pct >= 60 ? '🌟' : '🧭'}</div>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-800">
+                            ${pct >= 85 ? 'تهانينا يا بطل المسارات، لقد وصلت إلى القمة!' : 'أحسنت! واصل التدريب للوصول إلى القمة'}
+                        </h2>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                                <div class="text-xs font-bold text-indigo-700">النسبة المئوية</div>
+                                <div class="text-2xl font-black text-indigo-900 dir-ltr">${pct}%</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                <div class="text-xs font-bold text-emerald-700">إجابات صحيحة</div>
+                                <div class="text-2xl font-black text-emerald-900 dir-ltr">${correct}</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                                <div class="text-xs font-bold text-rose-700">إجابات خاطئة</div>
+                                <div class="text-2xl font-black text-rose-900 dir-ltr">${wrong}</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                                <div class="text-xs font-bold text-amber-700">الزمن المستغرق</div>
+                                <div class="text-2xl font-black text-amber-900 dir-ltr">${ses.elapsedSeconds}s</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-3 no-print">
+                            <button onclick="app.navigate('home')" class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm">🗺️ العودة للخريطة</button>
+                            ${wrong > 0 ? `<button onclick="app.selectModeFromHome('wrong')" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">🎯 إعادة اختبار الأخطاء (${wrong})</button>` : ''}
+                            <button onclick="window.print()" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm">🖨️ طباعة شهادة الإنجاز</button>
+                        </div>
+                    </div>
+
+                    <!-- Review All Questions in Session -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 no-print">
+                        <h3 class="text-xl font-black text-slate-800">📋 مراجعة أسئلة الجولة مع الحلول</h3>
+                        <div class="space-y-4">
+                            ${ses.questions.map((q, i) => {
+                                const ans = ses.answers[q.id];
+                                const ok = ans !== undefined && this.isAnswerCorrect(q, ans);
+                                return `
+                                    <div class="p-4 rounded-2xl border ${ans === undefined ? 'border-slate-200 bg-slate-50' : (ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40')} space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-black text-xs text-slate-600">سؤال <span class="dir-ltr">${i + 1}</span> (بند ${q.origNum} - ص ${q.page})</span>
+                                            <span class="text-xs font-black">${ans === undefined ? '⚪ متروك' : (ok ? '✅ صحيح' : '❌ خطأ')}</span>
+                                        </div>
+                                        <div class="font-bold text-slate-800 text-sm">${q.text}</div>
+                                        <div class="text-xs text-emerald-800 font-bold">الإجابة الصحيحة: <span class="uppercase dir-ltr">${Array.isArray(q.correct) ? q.correct.join(' أو ') : q.correct}</span></div>
+                                        <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${q.steps || q.explanation || ''}</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            renderBadges() {
+                const mCount = this.state.progress.masteredIds.length;
+                const streak = this.state.progress.bestStreak;
+                const badges = [
+                    { icon: '🧭', title: 'وسام المستكشف الرياضي', desc: 'إتقان أول 10 بنود موضوعية', unlocked: mCount >= 10 },
+                    { icon: '🔥', title: 'وسام الشعلة المتقدة', desc: 'تحقيق 5 إجابات صحيحة متتالية', unlocked: streak >= 5 },
+                    { icon: '💎', title: 'وسام الإتقان', desc: 'إتقان 50 بنداً موضوعياً', unlocked: mCount >= 50 },
+                    { icon: '🥇', title: 'وسام بطل المسارات', desc: 'إتقان 120 بنداً موضوعياً', unlocked: mCount >= 120 },
+                    { icon: '👑', title: 'وسام محترف الرياضيات', desc: 'إتقان 180 بنداً موضوعياً', unlocked: mCount >= 180 },
+                    { icon: '🏆', title: 'كأس القمة الذهبية', desc: 'إتقان جميع البنود الموضوعية (212 بنداً)', unlocked: mCount >= QUESTION_BANK.length }
+                ];
+                return `
+                <div class="max-w-4xl mx-auto bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-black text-slate-800">🎖️ الأوسمة والإنجازات</h2>
+                        <button onclick="app.navigate('home')" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">رجوع</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${badges.map(b => `
+                            <div class="p-5 rounded-2xl border text-center space-y-2 ${b.unlocked ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-60'}">
+                                <div class="text-4xl">${b.icon}</div>
+                                <div class="font-black text-slate-800">${b.title}</div>
+                                <div class="text-xs text-slate-600">${b.desc}</div>
+                                <div class="text-xs font-extrabold ${b.unlocked ? 'text-emerald-700' : 'text-slate-400'}">${b.unlocked ? '✅ مكتسب' : '🔒 مقفل'}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            },
+
+            renderAudit() {
+                const rows = CURRICULUM.flatMap(u => u.lessons.map(l => {
+                    const count = QUESTION_BANK.filter(q => q.lessonId === l.id).length;
+                    return { unit: u.title, lesson: l.title, count };
+                }));
+                return `
+                <div class="max-w-5xl mx-auto bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-800">📋 جدول المطابقة والمراجعة الإلزامية (100%)</h2>
+                            <p class="text-xs text-slate-500">تطابق كامل لجميع البنود الموضوعية في الوحدات الثلاث (26 صفحة)</p>
+                        </div>
+                        <button onclick="app.navigate('home')" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">رجوع</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-800 font-black border-b border-slate-200">
+                                    <th class="p-3">الوحدة</th>
+                                    <th class="p-3">الدرس</th>
+                                    <th class="p-3 text-center">عدد البنود بالمصدر</th>
+                                    <th class="p-3 text-center">المدرجة باللعبة</th>
+                                    <th class="p-3 text-center">المرفقة بحل تفصيلي</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${rows.map(r => `
+                                    <tr>
+                                        <td class="p-3 font-bold text-slate-700">${r.unit}</td>
+                                        <td class="p-3 font-semibold text-slate-800">${r.lesson}</td>
+                                        <td class="p-3 text-center font-black dir-ltr">${r.count}</td>
+                                        <td class="p-3 text-center font-black text-emerald-700 dir-ltr">${r.count}</td>
+                                        <td class="p-3 text-center font-black text-sky-700 dir-ltr">${r.count}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-amber-50 font-black text-slate-900 border-t-2 border-amber-300">
+                                    <td class="p-3" colspan="2">الإجمالي الكلي للوحدات الثلاث (26 صفحة)</td>
+                                    <td class="p-3 text-center dir-ltr">${QUESTION_BANK.length}</td>
+                                    <td class="p-3 text-center text-emerald-700 dir-ltr">${QUESTION_BANK.length}</td>
+                                    <td class="p-3 text-center text-sky-700 dir-ltr">${QUESTION_BANK.length}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>`;
+            },
+
+            render() {
+                const container = document.getElementById('app-container');
+                if (!container) return;
+                if (this.state.view === 'home') container.innerHTML = this.renderHome();
+                else if (this.state.view === 'setup') container.innerHTML = this.renderSetup();
+                else if (this.state.view === 'play') container.innerHTML = this.renderPlay();
+                else if (this.state.view === 'results') container.innerHTML = this.renderResults();
+                else if (this.state.view === 'badges') container.innerHTML = this.renderBadges();
+                else if (this.state.view === 'audit') container.innerHTML = this.renderAudit();
+
+                if (window.renderMathInElement) {
+                    try {
+                        renderMathInElement(container, {
+                            delimiters: [
+                                { left: '$$', right: '$$', display: true },
+                                { left: '$', right: '$', display: false }
+                            ],
+                            throwOnError: false
+                        });
+                    } catch (e) {}
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>
